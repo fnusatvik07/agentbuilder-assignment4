@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" modified="2026-07-05T00:00:00.000Z" agent="mcp-workshop" version="24.7.5">
+  <diagram id="a4arch" name="Assignment 4 Architecture">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Assignment 4: one LangGraph agent, three MCP servers" style="text;html=1;align=left;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1100" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- User -->
+        <mxCell id="user" value="User&#10;&#10;&quot;Add Kyoto to&#10;my trip and give&#10;the local time&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="320" width="120" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- LangGraph Agent container -->
+        <mxCell id="agentbox" value="LangGraph Agent  (create_agent)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C5CFF;strokeWidth=2;verticalAlign=top;fontSize=15;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="210" y="90" width="580" height="590" as="geometry" />
+        </mxCell>
+
+        <mxCell id="start" value="START" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="280" y="150" width="90" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="node_agent" value="agent node&#10;the LLM reads the request and&#10;decides: answer now, or call a tool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7C5CFF;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="260" y="240" width="240" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="node_tools" value="tools node&#10;runs the chosen MCP tool&#10;and returns the result" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7C5CFF;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="260" y="400" width="240" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="endn" value="END" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="600" y="263" width="90" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_start" style="endArrow=classic;html=1;strokeWidth=2;" edge="1" parent="1" source="start" target="node_agent"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_call" value="call a tool" style="endArrow=classic;html=1;strokeWidth=2;fontSize=12;labelBackgroundColor=#EDE9FE;" edge="1" parent="1" source="node_agent" target="node_tools"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_result" value="tool result" style="endArrow=classic;html=1;strokeWidth=2;exitX=1;exitY=0.5;entryX=1;entryY=0.5;fontSize=12;labelBackgroundColor=#EDE9FE;" edge="1" parent="1" source="node_tools" target="node_agent"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="560" y="440"/><mxPoint x="560" y="285"/></Array></mxGeometry></mxCell>
+        <mxCell id="e_done" value="done" style="endArrow=classic;html=1;strokeWidth=2;fontSize=12;labelBackgroundColor=#EDE9FE;" edge="1" parent="1" source="node_agent" target="endn"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- MultiServerMCPClient -->
+        <mxCell id="mcpclient" value="MultiServerMCPClient&#10;at startup it connects to every server below and collects ALL their tools" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="240" y="540" width="520" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_toolsbind" value="tools bound to the agent" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;fontSize=12;labelBackgroundColor=#EDE9FE;" edge="1" parent="1" source="mcpclient" target="node_tools"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- User to agent -->
+        <mxCell id="e_user" value="question" style="endArrow=classic;startArrow=classic;html=1;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="agentbox"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Servers -->
+        <mxCell id="srv_trip" value="Trip Planner server  (YOU BUILD THIS)&#10;&#10;Tools: create_trip, add_destination, add_activity,&#10;toggle_activity_booked, delete_destination, list_destinations&#10;Resources: trips://all, trip://{id}/itinerary&#10;Prompt: plan_day" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF4FF;strokeColor=#2563EB;strokeWidth=3;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="950" y="95" width="440" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="srv_time" value="time server  (public, from a directory)&#10;&#10;Tools: get_current_time, convert_time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="950" y="320" width="440" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="srv_fetch" value="fetch server  (public, from a directory)&#10;&#10;Tools: fetch (get a web page as text)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;fontSize=12;align=left;verticalAlign=top;spacingTop=8;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="950" y="480" width="440" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- transport edges -->
+        <mxCell id="e_trip" value="Streamable HTTP&#10;POST http://127.0.0.1:8000/mcp" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#2563EB;strokeWidth=3;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mcpclient" target="srv_trip"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_time" value="stdio (uvx)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#059669;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mcpclient" target="srv_time"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_fetch" value="stdio (uvx)" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#059669;strokeWidth=2;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mcpclient" target="srv_fetch"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- backing stores -->
+        <mxCell id="db" value="SQLite&#10;trips, destinations,&#10;activities" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#6B7280;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="120" width="170" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="clock" value="system clock&#10;+ time zones" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#6B7280;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="335" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="the web" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#6B7280;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="495" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_db" style="endArrow=none;html=1;strokeColor=#6B7280;dashed=1;" edge="1" parent="1" source="srv_trip" target="db"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_clock" style="endArrow=none;html=1;strokeColor=#6B7280;dashed=1;" edge="1" parent="1" source="srv_time" target="clock"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_web" style="endArrow=none;html=1;strokeColor=#6B7280;dashed=1;" edge="1" parent="1" source="srv_fetch" target="web"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- legend -->
+        <mxCell id="legend" value="Blue = the server you build.   Green = public servers you connect from a directory.   Every connection speaks MCP (JSON-RPC 2.0)." style="text;html=1;align=left;fontSize=13;fontStyle=2;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="210" y="690" width="1200" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
